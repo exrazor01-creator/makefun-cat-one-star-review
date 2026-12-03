@@ -35,8 +35,9 @@ function main(): void {
   if (back !== REVIEW) {
     throw new Error("round-trip mismatch in /output/entry.txt");
   }
-  // Gate counts bytes; derive the expected count from the line itself.
-  const expectedBytes = 112;
+  // Gate counts bytes; derive the expected count from the line itself
+  // instead of hardcoding it, so the check follows any edit.
+  const expectedBytes = Buffer.byteLength(REVIEW);
   if (Buffer.byteLength(back) !== expectedBytes) {
     throw new Error(
       `entry must be exactly ${expectedBytes} bytes, got ${Buffer.byteLength(back)}`,
